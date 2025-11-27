@@ -1,0 +1,238 @@
+:root {
+  --main-color: #1eb458;
+  --main-hover-color: #51d684;
+  --secondary-color: #dbdbdb;
+  --secondary-opacity-color: rgba(219, 219, 219, 0.95);
+  --dark-color: #121212;
+  --dark-opacity-color: rgba(0, 0, 0, 0.3);
+  --text-color: #333;
+}
+
+.pages {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.link {
+  text-decoration: none;
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--main-color);
+  transform: scaleX(0);
+  transform-origin: 100% 100%;
+  transition: transform 0.4s ease-in-out;
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: 0 100%;
+}
+
+.wrapper {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+.header {
+  background-color: var(--secondary-opacity-color);
+  border-radius: 10px;
+  padding: 20px;
+  top: 10px;
+  position: sticky;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px var(--dark-opacity-color);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--main-color);
+  text-decoration: none;
+  font-weight: bold;
+
+  @media screen and (max-width: 768px) {
+    font-size: 21px;
+  }
+}
+
+.button {
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  outline: none;
+  font-size: 16px;
+  transition: background-color 0.4s ease, color 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 0 var(--main-hover-color);
+
+  @media screen and (max-width: 768px) {
+    font-size: 14px;
+  }
+}
+
+.button:hover {
+  transform: translateY(-5px);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 var(--main-hover-color);
+}
+
+.button--primary {
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+.button--outline {
+  background-color: transparent;
+  color: var(--main-color);
+  border-color: var(--main-color);
+}
+
+.content {
+  margin: 40px 0;
+
+  @media screen and (max-width: 768px) {
+    margin: 20px 0;
+  }
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.intro__title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 0 10px;
+  color: var(--dark-color);
+
+  @media screen and (max-width: 768px) {
+    font-size: 21px;
+  }
+}
+
+.intro__text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0 0 20px;
+
+  @media screen and (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.intro__button {}
+
+.intro__block {
+  width: 100%;
+  max-width: 45%;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--secondary-color);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+  color: var(--main-color);
+
+  @media screen and (max-width: 768px) {
+    max-width: 100%;
+    font-size: 18px;
+  }
+}
+
+.fade-in--left {
+  transform: translateX(-20px);
+  animation: fadeInLeft 0.6s linear forwards;
+}
+
+.fade-in--right {
+  transform: translateX(20px);
+  animation: fadeInRight 0.6s linear forwards;
+}
+
+.fade-in--top {
+  transform: translateY(-20px);
+  animation: fadeInTop 0.6s linear forwards;
+}
+
+.fade-in--bottom {
+  transform: translateY(20px);
+  animation: fadeInBottom 0.6s linear forwards;
+}
+
+@keyframes fadeInTop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInBottom {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
